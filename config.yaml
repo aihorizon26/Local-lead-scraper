@@ -1,0 +1,40 @@
+# ──────────────────────────────────────────────
+# AGENT CONFIGURATION FILE
+# ──────────────────────────────────────────────
+
+run:
+  leads_per_run: 50
+  schedule_time: "07:00"          # 24hr format, local time
+  schedule_timezone: "Africa/Lagos"  # Change to your timezone
+
+target:
+  niche: "barbershops"            # Change per campaign e.g. "dentists", "salons"
+  location: "Lagos, Nigeria"      # Change per campaign e.g. "Accra, Ghana"
+  search_radius_km: 20            # How wide to cast the net
+
+filters:
+  min_rating: 4.0
+  min_review_count: 10
+  require_phone: true
+  exclude_if_has_website: true     # Skip if ANY website is listed (even Facebook link)
+
+scoring:
+  whatsapp_verified: 30           # Points for WhatsApp confirmed
+  has_instagram: 20               # Points for Instagram found
+  has_tiktok: 10                  # Points for TikTok found
+  review_count_weight: 0.5        # Points per review (e.g. 40 reviews = 20 pts)
+  rating_weight: 10               # Points per star above 4.0 (e.g. 4.5 = 5 pts)
+
+memory:
+  scope: "per_niche_location"     # Options: per_niche_location | global
+  rescrape_after_days: 90         # Re-qualify a lead after this many days
+
+output:
+  format: "csv"                   # Options: csv | notion (csv is default)
+  output_dir: "./output"
+  notion_integration_token: ""    # Optional: fill in if using Notion
+  notion_database_id: ""          # Optional: fill in if using Notion
+
+logging:
+  level: "INFO"                   # Options: DEBUG | INFO | WARNING | ERROR
+  log_dir: "./logs"

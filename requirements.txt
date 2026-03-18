@@ -1,0 +1,15 @@
+playwright
+apscheduler
+phonenumbers
+pyyaml
+pandas
+requests
+beautifulsoup4
+notion-client
+loguru
+tenacity
+fake-useragent
+fastapi
+uvicorn
+python-multipart
+pydantic

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: local-lead-scraper-api
+    env: python
+    region: ohio
+    plan: starter
+    buildCommand: "pip install -r requirements.txt && playwright install chromium && playwright install-deps"
+    startCommand: "uvicorn api:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
