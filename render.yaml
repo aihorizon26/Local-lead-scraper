@@ -4,6 +4,7 @@ services:
     env: python
     region: ohio
     plan: starter
+    rootDirectory: "."
     buildCommand: "pip install -r requirements.txt && playwright install chromium && playwright install-deps"
     startCommand: "uvicorn api:app --host 0.0.0.0 --port $PORT"
     envVars:
